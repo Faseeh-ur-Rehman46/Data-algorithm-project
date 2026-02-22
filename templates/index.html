@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Shield | Text Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Text Detector</h1>
+    <p class="subtitle">Linguistic Fingerprinting & Style Verification</p>
+
+    <form method="POST">
+        <textarea name="message" placeholder="Paste message here..." required></textarea>
+        <button type="submit">Run Analysis</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+        <h3>Result:
+            <span class="{{ result|lower }}">{{ result }}</span>
+        </h3>
+
+        <div class="progress">
+            <div id="progressBar"
+                 class="progress-bar {{ result|lower }}"
+                 data-score="{{ score }}">
+                {{ score }}%
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
